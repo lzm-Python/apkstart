@@ -1,0 +1,61 @@
+appId: com.apkstart.win
+productName: ApkStart
+copyright: Copyright © 2026 ApkStart
+
+directories:
+  output: dist/release
+  buildResources: build
+
+# 打包时若卡在 "downloaded electron progress=100%" 之后长时间不动，
+# 说明它在走 Electron 的下载/解压流程。本机离线或网络差时，临时加一行
+# electronDist 指向已解压的 node_modules/electron/dist 即可跳过：
+#   electronDist: <项目绝对路径>\node_modules\electron\dist
+# 注意这只是本机构建用的临时值，提交/换机器前必须删掉。
+
+# 只带运行需要的文件，源码目录整块进包（无 asar：窗口代理要用真实的 .ps1 路径）
+as ar: false
+files:
+  - src/**/*
+  - package.json
+  - LICENSE
+  - "!**/*.map"
+  - "!**/node_modules/**"
+  - "node_modules/@napi-rs/lzma/**"
+  - "node_modules/@napi-rs/lzma-win32-x64-msvc/**"
+  - "!node_modules/@napi-rs/lzma/*.md"
+  - "!node_modules/@napi-rs/lzma/*.ts"
+  - "!node_modules/@napi-rs/lzma/browser-entry.*"
+
+electronLanguages:
+  - zh-CN
+  - zh-TW
+  - en-US
+
+# 完整运行时（emulator + platform-tools + 系统镜像），由 build/prepare-runtime.js 生成。
+# 打进包里之后首次启动不再需要任何下载。
+extraResources:
+  - from: build/runtime
+    to: runtime
+    filter:
+      - "**/*"
+      - "!.prepared"
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: src/ui/assets/appicon.ico
+  requestedExecutionLevel: asInvoker
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  displayLanguageSelector: false
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  artifactName: ApkStart-${version}-Setup.exe
+  include: build/installer.nsh
+
+compression: normal
