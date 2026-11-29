@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' file: data:; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+<title>ApkStart</title>
+<link rel="stylesheet" href="lite.css" />
+</head>
+<body>
+
+<!-- 44px 是给 Windows 标题栏留的高度，整条可拖动 -->
+<div class="bar">
+  <img class="mark" src="assets/logo-64.png" alt="" />
+  <span class="name">ApkStart</span>
+  <span class="dot" id="dot"></span>
+  <span class="state" id="state">正在检测运行时…</span>
+  <div class="grow"></div>
+  <button class="btn primary" id="btnInstall">安装 APK</button>
+  <button class="winbtn" id="btnMin" title="最小化">—</button>
+  <button class="winbtn" id="btnMax" title="最大化">□</button>
+  <button class="winbtn close" id="btnClose" title="关闭（收进托盘）">×</button>
+</div>
+
+<div class="banner" id="banner" hidden>
+  <span id="bannerText">安卓运行时还没准备好</span>
+  <button class="btn" id="btnSetup">初始化</button>
+</div>
+
+<main class="list" id="list"></main>
+
+<div class="empty" id="empty" hidden>
+  <p class="empty-title">还没有安装应用</p>
+  <p class="empty-hint">把 .apk 拖进这个窗口，或点右上角「安装 APK」</p>
+</div>
+
+<footer class="foot">
+  <div class="prog" id="prog" hidden><div class="prog-bar" id="progBar"></div></div>
+  <span class="foot-text" id="footText">拖入 .apk 即可安装</span>
+</footer>
+
+<div class="drop" id="drop" hidden><span>松开即安装</span></div>
+<div class="toasts" id="toasts"></div>
+
+<script src="lite.js"></script>
+</body>
+</html>
